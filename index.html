@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerCompass AI: Problem and Goal</title>
+<meta name="description" content="Product definition for CareerCompass AI: the problem, who has it, the goal, and how we will know it is solved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fb;--ink:#17171f;--muted:#55556a;--card:#fff;--line:#dcdbea;--accent:#4f46e5;--soft:#eceafd;--warn:#a15c00;--dark:#17171f;--onDark:#ececf4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d0d13;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:112px 128px 128px;background:var(--bg);color:var(--ink);display:none;flex-direction:column;gap:32px}
+.slide.active{display:flex}
+.slide.dark{background:var(--dark);color:var(--onDark);justify-content:center}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:104px;line-height:1.05;margin:0;font-weight:700}
+h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:64px;line-height:1.1;margin:0;font-weight:700}
+h3{font-size:34px;line-height:1.2;margin:0 0 10px;font-weight:600}
+p{font-size:30px;line-height:1.45;margin:0}
+.lead{font-size:36px;color:#a9a9c0;max-width:1300px}
+.tag{font-size:26px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a9a3ff}
+.sub{font-size:30px;color:var(--muted)}
+.stmt{background:var(--soft);border-left:10px solid var(--accent);padding:36px 44px;border-radius:14px;font-size:38px;line-height:1.4}
+.row{display:flex;gap:24px}
+.card{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:30px}
+.card p{font-size:28px;color:var(--muted)}
+.card.n p{font-size:26px}
+.card ul{margin:0;padding-left:30px}
+.card li{font-size:28px;line-height:1.5;color:var(--muted);margin:6px 0}
+table{width:100%;border-collapse:collapse}
+th{background:var(--soft);font-size:24px;font-weight:700;text-align:left;padding:14px 18px}
+td{font-size:25px;line-height:1.35;padding:14px 18px;border-bottom:2px solid var(--line);vertical-align:top}
+.open{color:var(--warn);font-weight:700}
+.pt{display:flex;gap:28px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:30px 36px}
+.pt h3{width:300px;margin:0;color:var(--accent);flex:none}
+.note{font-size:26px;color:var(--muted)}
+/* controls */
+#bar{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(13,13,19,.85);color:#ececf4;font-size:14px;z-index:10;transition:opacity .25s}
+#bar.hide{opacity:0}
+#bar button{background:#25253a;color:#ececf4;border:1px solid #3a3a52;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+#bar button:hover,#bar button:focus-visible{background:#4f46e5;outline:none}
+#prog{flex:1;height:4px;background:#2b2b3a;border-radius:2px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:#9a93ff;transition:width .25s}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;height:auto;width:1920px}
+  .slide{display:flex!important;position:relative;height:1080px;break-after:page}
+  #bar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-live="polite">
+
+<section class="slide dark" id="cover">
+  <p class="tag">Product definition · Step 1 of 5</p>
+  <h1>CareerCompass AI: the problem and the goal</h1>
+  <p class="lead">What we are solving, for whom, and how we will know it is solved. Everything here is written to be tested, not just believed.</p>
+</section>
+
+<section class="slide" id="problem">
+  <h2>1. The problem</h2>
+  <div class="stmt">ECE students preparing for campus placements cannot tell <b>what to study for a specific company</b>, <b>whether they have understood it</b>, or <b>whether they are ready</b>.</div>
+  <div class="row">
+    <div class="card n"><h3>Direction</h3><p>No clear map from target company to the topics and depth that matter.</p></div>
+    <div class="card n"><h3>Understanding</h3><p>Basics are shaky; explanations are dry textbooks or unstructured videos.</p></div>
+    <div class="card n"><h3>Application</h3><p>Interviews ask how a concept applies in practice, not only what it is.</p></div>
+    <div class="card n"><h3>Feedback</h3><p>Students get no honest check of how ready they are, so they find their weak areas only during the real exam or interview.</p></div>
+    <div class="card n"><h3>Consistency</h3><p>Self-study with no feedback loop fades after a few days.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="who">
+  <h2>2. Who has this problem</h2>
+  <p class="sub">The user we design for, and the people around them.</p>
+  <div class="row">
+    <div class="card"><h3>Primary user</h3><p>Pre-final and final-year ECE student with a placement drive 2 to 8 weeks away, preparing for core, IT and service companies.</p></div>
+    <div class="card"><h3>Job to be done</h3><p>“Help me get ready for this specific company, and show me I am actually getting better.”</p></div>
+    
+  </div>
+</section>
+
+<section class="slide" id="evidence">
+  <h2>3. Evidence we still need</h2>
+  <p class="sub">Each claim is a hypothesis until a student or a test confirms it. Nothing is validated yet.</p>
+  <table>
+    <tr><th>#</th><th>Hypothesis</th><th>How we validate it</th><th>Status</th></tr>
+    <tr><td>H1</td><td>Students cannot tell which topics a company tests.</td><td>Interview about 15 students; compare with past drive papers.</td><td class="open">Open</td></tr>
+    <tr><td>H2</td><td>Self-rated skill does not match real skill.</td><td>Self-rating, then a 10-question diagnostic; compare.</td><td class="open">Open</td></tr>
+    <tr><td>H3</td><td>Unstructured study wastes time and gives no feedback.</td><td>Ask for weekly hours, sources, and what they could answer afterwards.</td><td class="open">Open</td></tr>
+    <tr><td>H4</td><td>Doubts go unanswered; general chatbots can be wrong.</td><td>Ask a chatbot 30 ECE questions; count errors against the notes.</td><td class="open">Open</td></tr>
+    <tr><td>H5</td><td>Students lose consistency without feedback.</td><td>Ask where they drop off; measure return days in the pilot.</td><td class="open">Open</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="alternatives">
+  <h2>4. What students do today</h2>
+  <p class="sub">Any solution has to beat these.</p>
+  <table>
+    <tr><th>Alternative</th><th>Where it falls short</th></tr>
+    <tr><td>YouTube and shared notes</td><td>Free and plentiful, but unordered, unverified, and not matched to a company.</td></tr>
+    <tr><td>Generic aptitude and coding platforms</td><td>Built mainly for CS and general aptitude; core ECE subjects are thin.</td></tr>
+    <tr><td>General AI chatbots</td><td>Fast, but not grounded in vetted notes, so technical errors go unnoticed.</td></tr>
+    <tr><td>Seniors, friends, college sessions</td><td>Helpful, but unavailable at midnight and not personalised.</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="goal">
+  <h2>5. The goal</h2>
+  <div class="stmt">Within their preparation window, a student who picks a target company can <b>learn</b> each topic in plain language, <b>practise</b> applying it in realistic situations, and <b>see verified progress</b>, arriving at the drive with a readiness they can trust.</div>
+</section>
+
+</main>
+</div>
+
+<nav id="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">Prev</button>
+  <button id="next" aria-label="Next slide">Next</button>
+  <div id="prog" aria-hidden="true"><i></i></div>
+  <span id="count">1 / 6</span>
+  <button id="full" aria-label="Toggle fullscreen">Fullscreen</button>
+</nav>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage'),bar=document.getElementById('bar');
+  var count=document.getElementById('count'),prog=document.querySelector('#prog i');
+  var cur=0,hideT;
+
+  function fit(){
+    var s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
+    stage.style.transform='scale('+s+')';
+    stage.style.marginBottom='46px';
+  }
+  function show(i,noHash){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===cur)});
+    count.textContent=(cur+1)+' / '+slides.length;
+    prog.style.width=((cur+1)/slides.length*100)+'%';
+    if(!noHash){try{history.replaceState(null,'','#'+slides[cur].id)}catch(e){}}
+  }
+  function fromHash(){
+    var id=location.hash.slice(1),k=slides.findIndex(function(s){return s.id===id});
+    show(k>=0?k:0,true);
+  }
+  function wake(){bar.classList.remove('hide');clearTimeout(hideT);hideT=setTimeout(function(){bar.classList.add('hide')},3000)}
+
+  document.getElementById('prev').onclick=function(){show(cur-1)};
+  document.getElementById('next').onclick=function(){show(cur+1)};
+  document.getElementById('full').onclick=function(){
+    if(document.fullscreenElement)document.exitFullscreen();
+    else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  };
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(k==='f'||k==='F')document.getElementById('full').click();
+    wake();
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX;wake()},{passive:true});
+  addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));
+  });
+  addEventListener('mousemove',wake);
+  addEventListener('resize',fit);
+  addEventListener('hashchange',fromHash);
+  fit();fromHash();wake();
+})();
+</script>
+</body>
+</html>
