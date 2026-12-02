@@ -2,182 +2,257 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CareerCompass AI: Problem and Goal</title>
 <meta name="description" content="Product definition for CareerCompass AI: the problem, who has it, the goal, and how we will know it is solved.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5fb;--ink:#17171f;--muted:#55556a;--card:#fff;--line:#dcdbea;--accent:#4f46e5;--soft:#eceafd;--warn:#a15c00;--dark:#17171f;--onDark:#ececf4}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0d0d13;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
-.slide{position:absolute;inset:0;padding:112px 128px 128px;background:var(--bg);color:var(--ink);display:none;flex-direction:column;gap:32px}
-.slide.active{display:flex}
-.slide.dark{background:var(--dark);color:var(--onDark);justify-content:center}
-h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:104px;line-height:1.05;margin:0;font-weight:700}
-h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:64px;line-height:1.1;margin:0;font-weight:700}
-h3{font-size:34px;line-height:1.2;margin:0 0 10px;font-weight:600}
-p{font-size:30px;line-height:1.45;margin:0}
-.lead{font-size:36px;color:#a9a9c0;max-width:1300px}
-.tag{font-size:26px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a9a3ff}
-.sub{font-size:30px;color:var(--muted)}
-.stmt{background:var(--soft);border-left:10px solid var(--accent);padding:36px 44px;border-radius:14px;font-size:38px;line-height:1.4}
-.row{display:flex;gap:24px}
-.card{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:30px}
-.card p{font-size:28px;color:var(--muted)}
-.card.n p{font-size:26px}
-.card ul{margin:0;padding-left:30px}
-.card li{font-size:28px;line-height:1.5;color:var(--muted);margin:6px 0}
-table{width:100%;border-collapse:collapse}
-th{background:var(--soft);font-size:24px;font-weight:700;text-align:left;padding:14px 18px}
-td{font-size:25px;line-height:1.35;padding:14px 18px;border-bottom:2px solid var(--line);vertical-align:top}
-.open{color:var(--warn);font-weight:700}
-.pt{display:flex;gap:28px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:30px 36px}
-.pt h3{width:300px;margin:0;color:var(--accent);flex:none}
-.note{font-size:26px;color:var(--muted)}
-/* controls */
-#bar{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:12px;padding:0 14px;background:rgba(13,13,19,.85);color:#ececf4;font-size:14px;z-index:10;transition:opacity .25s}
-#bar.hide{opacity:0}
-#bar button{background:#25253a;color:#ececf4;border:1px solid #3a3a52;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
-#bar button:hover,#bar button:focus-visible{background:#4f46e5;outline:none}
-#prog{flex:1;height:4px;background:#2b2b3a;border-radius:2px;overflow:hidden}
-#prog i{display:block;height:100%;width:0;background:#9a93ff;transition:width .25s}
-@media print{
-  @page{size:1920px 1080px;margin:0}
-  html,body{overflow:visible;height:auto;background:#fff}
-  #viewport{position:static;display:block}
-  #stage{transform:none!important;height:auto;width:1920px}
-  .slide{display:flex!important;position:relative;height:1080px;break-after:page}
-  #bar{display:none}
+:root{
+  --bg:#f7f6fc; --surface:#ffffff; --ink:#17171f; --muted:#5a5a70; --line:#e0dff0;
+  --accent:#4f46e5; --accent2:#06b6d4; --soft:#eceafd; --warn:#a15c00; --head:64px; --foot:76px;
 }
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f0f17; --surface:#181824; --ink:#ececf4; --muted:#a2a2b8; --line:#2a2a3c;
+        --accent:#8f88ff; --accent2:#4dd8f0; --soft:#25234a; --warn:#f0b35a}
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;height:var(--head);z-index:20;display:flex;align-items:center;
+  justify-content:space-between;padding:0 clamp(16px,4vw,48px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.1rem 'Space Grotesk',sans-serif;color:var(--ink);text-decoration:none}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+nav button{background:none;border:0;font:500 .92rem Inter,sans-serif;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--soft);color:var(--accent);font-weight:600}
+@media(max-width:820px){nav{display:none}}
+
+/* slider */
+#viewport{position:fixed;inset:0;overflow:hidden}
+#track{display:flex;height:100%;transition:transform .65s cubic-bezier(.65,0,.2,1);will-change:transform}
+.slide{width:100vw;height:100%;flex:none;overflow-y:auto;scrollbar-width:none;position:relative;
+  padding:calc(var(--head) + clamp(20px,4vh,48px)) clamp(18px,6vw,96px) calc(var(--foot) + 16px);
+  display:flex;flex-direction:column;justify-content:center}
+.slide::-webkit-scrollbar{display:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(14px,2.6vh,26px);position:relative}
+.slide.active .wrap>*{animation:up .7s both cubic-bezier(.2,.7,.2,1)}
+.slide.active .wrap>*:nth-child(2){animation-delay:.08s}
+.slide.active .wrap>*:nth-child(3){animation-delay:.16s}
+.slide.active .wrap>*:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#track{transition:none}.slide.active .wrap>*{animation:none}}
+
+.eyebrow{display:inline-block;align-self:flex-start;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);background:var(--soft);padding:5px 12px;border-radius:999px}
+h1{font-size:clamp(2.2rem,6.4vw,4.6rem);line-height:1.04;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.7rem,3.8vw,2.7rem);line-height:1.12;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin-bottom:6px}
+.lead{font-size:clamp(1rem,1.7vw,1.3rem);color:var(--muted);max-width:60ch;margin:0}
+.sub{color:var(--muted);margin:0;font-size:clamp(.95rem,1.4vw,1.1rem)}
+.cta{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;border:0;cursor:pointer;
+  background:var(--accent);color:#fff;font:600 1rem Inter,sans-serif;padding:14px 26px;border-radius:999px;
+  box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+:root .cta{color:#fff}
+@media (prefers-color-scheme: dark){.cta{color:#0f0f17}}
+.stmt{background:var(--soft);border-left:5px solid var(--accent);padding:clamp(16px,2.6vw,28px);border-radius:14px;
+  font-size:clamp(1.05rem,2vw,1.45rem);line-height:1.45}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,24px);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(60,50,160,.12)}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);font:700 .9rem 'Space Grotesk';margin-bottom:10px}
+.hero-blob{position:absolute;right:-8vw;top:12vh;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--accent2),var(--accent) 60%,transparent 70%);opacity:.22;filter:blur(30px);pointer-events:none}
+
+/* tables */
+.tbl{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:var(--soft);text-align:left;font-weight:600;padding:12px 16px}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+td:first-child{color:var(--ink);font-weight:600}
+.open{color:var(--warn);font-weight:600}
+@media(max-width:720px){
+  thead{display:none}
+  tr{display:block;padding:12px 16px;border-top:1px solid var(--line)}
+  tr:first-child{border-top:0}
+  td{display:block;border:0;padding:2px 0}
+  td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}
+}
+
+/* footer controls */
+footer{position:fixed;left:0;right:0;bottom:0;height:var(--foot);z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:0 16px env(safe-area-inset-bottom,0px);background:linear-gradient(transparent,var(--bg) 60%)}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.arrow:hover:not(:disabled){background:var(--accent);color:#fff;border-color:var(--accent)}
+.arrow:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:30px;background:var(--accent)}
+.count{font-size:.85rem;color:var(--muted);min-width:44px;text-align:center}
+button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 </style>
 </head>
 <body>
+
+<header>
+  <a class="brand" href="#home"><span class="logo"></span>CareerCompass AI</a>
+  <nav aria-label="Sections"><ul id="menu"></ul></nav>
+</header>
+
 <div id="viewport">
-<main id="stage" aria-live="polite">
+<main id="track">
 
-<section class="slide dark" id="cover">
-  <p class="tag">Product definition · Step 1 of 5</p>
-  <h1>CareerCompass AI: the problem and the goal</h1>
-  <p class="lead">What we are solving, for whom, and how we will know it is solved. Everything here is written to be tested, not just believed.</p>
-</section>
-
-<section class="slide" id="problem">
-  <h2>1. The problem</h2>
-  <div class="stmt">ECE students preparing for campus placements cannot tell <b>what to study for a specific company</b>, <b>whether they have understood it</b>, or <b>whether they are ready</b>.</div>
-  <div class="row">
-    <div class="card n"><h3>Direction</h3><p>No clear map from target company to the topics and depth that matter.</p></div>
-    <div class="card n"><h3>Understanding</h3><p>Basics are shaky; explanations are dry textbooks or unstructured videos.</p></div>
-    <div class="card n"><h3>Application</h3><p>Interviews ask how a concept applies in practice, not only what it is.</p></div>
-    <div class="card n"><h3>Feedback</h3><p>Students get no honest check of how ready they are, so they find their weak areas only during the real exam or interview.</p></div>
-    <div class="card n"><h3>Consistency</h3><p>Self-study with no feedback loop fades after a few days.</p></div>
+<section class="slide" id="home" data-title="Home">
+  <div class="hero-blob"></div>
+  <div class="wrap">
+    <span class="eyebrow">Product definition · Step 1 of 5</span>
+    <h1>CareerCompass AI: the <em>problem</em> and the <em>goal</em></h1>
+    <p class="lead">What we are solving, for whom, and how we will know it is solved. Everything here is written to be tested, not just believed.</p>
+    <button class="cta" data-go="1">Get started <span aria-hidden="true">→</span></button>
   </div>
 </section>
 
-<section class="slide" id="who">
-  <h2>2. Who has this problem</h2>
-  <p class="sub">The user we design for, and the people around them.</p>
-  <div class="row">
-    <div class="card"><h3>Primary user</h3><p>Pre-final and final-year ECE student with a placement drive 2 to 8 weeks away, preparing for core, IT and service companies.</p></div>
-    <div class="card"><h3>Job to be done</h3><p>“Help me get ready for this specific company, and show me I am actually getting better.”</p></div>
-    
+<section class="slide" id="problem" data-title="Problem">
+  <div class="wrap">
+    <h2>The problem</h2>
+    <div class="stmt">ECE students preparing for campus placements cannot tell <b>what to study for a specific company</b>, <b>whether they have understood it</b>, or <b>whether they are ready</b>.</div>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>Direction</h3><p>No clear map from target company to the topics and depth that matter.</p></div>
+      <div class="card"><span class="num">2</span><h3>Understanding</h3><p>Basics are shaky; explanations are dry textbooks or unstructured videos.</p></div>
+      <div class="card"><span class="num">3</span><h3>Application</h3><p>Interviews ask how a concept applies in practice, not only what it is.</p></div>
+      <div class="card"><span class="num">4</span><h3>Feedback</h3><p>Students get no honest check of how ready they are, so they find their weak areas only during the real exam or interview.</p></div>
+      <div class="card"><span class="num">5</span><h3>Consistency</h3><p>Self-study with no feedback loop fades after a few days.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="slide" id="evidence">
-  <h2>3. Evidence we still need</h2>
-  <p class="sub">Each claim is a hypothesis until a student or a test confirms it. Nothing is validated yet.</p>
-  <table>
-    <tr><th>#</th><th>Hypothesis</th><th>How we validate it</th><th>Status</th></tr>
-    <tr><td>H1</td><td>Students cannot tell which topics a company tests.</td><td>Interview about 15 students; compare with past drive papers.</td><td class="open">Open</td></tr>
-    <tr><td>H2</td><td>Self-rated skill does not match real skill.</td><td>Self-rating, then a 10-question diagnostic; compare.</td><td class="open">Open</td></tr>
-    <tr><td>H3</td><td>Unstructured study wastes time and gives no feedback.</td><td>Ask for weekly hours, sources, and what they could answer afterwards.</td><td class="open">Open</td></tr>
-    <tr><td>H4</td><td>Doubts go unanswered; general chatbots can be wrong.</td><td>Ask a chatbot 30 ECE questions; count errors against the notes.</td><td class="open">Open</td></tr>
-    <tr><td>H5</td><td>Students lose consistency without feedback.</td><td>Ask where they drop off; measure return days in the pilot.</td><td class="open">Open</td></tr>
-  </table>
+<section class="slide" id="who" data-title="Who">
+  <div class="wrap">
+    <h2>Who has this problem</h2>
+    <p class="sub">The user we design for.</p>
+    <div class="grid two">
+      <div class="card"><h3>Primary user</h3><p>Pre-final and final-year ECE student with a placement drive 2 to 8 weeks away, preparing for core, IT and service companies.</p></div>
+      <div class="card"><h3>Job to be done</h3><p>“Help me get ready for this specific company, and show me I am actually getting better.”</p></div>
+    </div>
+  </div>
 </section>
 
-<section class="slide" id="alternatives">
-  <h2>4. What students do today</h2>
-  <p class="sub">Any solution has to beat these.</p>
-  <table>
-    <tr><th>Alternative</th><th>Where it falls short</th></tr>
-    <tr><td>YouTube and shared notes</td><td>Free and plentiful, but unordered, unverified, and not matched to a company.</td></tr>
-    <tr><td>Generic aptitude and coding platforms</td><td>Built mainly for CS and general aptitude; core ECE subjects are thin.</td></tr>
-    <tr><td>General AI chatbots</td><td>Fast, but not grounded in vetted notes, so technical errors go unnoticed.</td></tr>
-    <tr><td>Seniors, friends, college sessions</td><td>Helpful, but unavailable at midnight and not personalised.</td></tr>
-  </table>
+<section class="slide" id="evidence" data-title="Evidence">
+  <div class="wrap">
+    <h2>Evidence we still need</h2>
+    <p class="sub">Each claim is a hypothesis until a student or a test confirms it. Nothing is validated yet.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Hypothesis</th><th>How we validate it</th><th>Status</th></tr></thead>
+      <tbody>
+      <tr><td>H1</td><td data-l="Hypothesis">Students cannot tell which topics a company tests.</td><td data-l="Validate">Interview about 15 students; compare with past drive papers.</td><td class="open">Open</td></tr>
+      <tr><td>H2</td><td data-l="Hypothesis">Self-rated skill does not match real skill.</td><td data-l="Validate">Self-rating, then a 10-question diagnostic; compare.</td><td class="open">Open</td></tr>
+      <tr><td>H3</td><td data-l="Hypothesis">Unstructured study wastes time and gives no feedback.</td><td data-l="Validate">Ask for weekly hours, sources, and what they could answer afterwards.</td><td class="open">Open</td></tr>
+      <tr><td>H4</td><td data-l="Hypothesis">Doubts go unanswered; general chatbots can be wrong.</td><td data-l="Validate">Ask a chatbot 30 ECE questions; count errors against the notes.</td><td class="open">Open</td></tr>
+      <tr><td>H5</td><td data-l="Hypothesis">Students lose consistency without feedback.</td><td data-l="Validate">Ask where they drop off; measure return days in the pilot.</td><td class="open">Open</td></tr>
+      </tbody>
+    </table></div>
+  </div>
 </section>
 
-<section class="slide" id="goal">
-  <h2>5. The goal</h2>
-  <div class="stmt">Within their preparation window, a student who picks a target company can <b>learn</b> each topic in plain language, <b>practise</b> applying it in realistic situations, and <b>see verified progress</b>, arriving at the drive with a readiness they can trust.</div>
+<section class="slide" id="today" data-title="Today">
+  <div class="wrap">
+    <h2>What students do today</h2>
+    <p class="sub">Any solution has to beat these.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Alternative</th><th>Where it falls short</th></tr></thead>
+      <tbody>
+      <tr><td>YouTube and shared notes</td><td>Free and plentiful, but unordered, unverified, and not matched to a company.</td></tr>
+      <tr><td>Generic aptitude and coding platforms</td><td>Built mainly for CS and general aptitude; core ECE subjects are thin.</td></tr>
+      <tr><td>General AI chatbots</td><td>Fast, but not grounded in vetted notes, so technical errors go unnoticed.</td></tr>
+      <tr><td>Seniors, friends, college sessions</td><td>Helpful, but unavailable at midnight and not personalised.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide" id="goal" data-title="Goal">
+  <div class="wrap">
+    <h2>The goal</h2>
+    <div class="stmt">Within their preparation window, a student who picks a target company can <b>learn</b> each topic in plain language, <b>practise</b> applying it in realistic situations, and <b>see verified progress</b>, arriving at the drive with a readiness they can trust.</div>
+  </div>
 </section>
 
 </main>
 </div>
 
-<nav id="bar" aria-label="Slide controls">
-  <button id="prev" aria-label="Previous slide">Prev</button>
-  <button id="next" aria-label="Next slide">Next</button>
-  <div id="prog" aria-hidden="true"><i></i></div>
-  <span id="count">1 / 6</span>
-  <button id="full" aria-label="Toggle fullscreen">Fullscreen</button>
-</nav>
+<footer>
+  <button class="arrow" id="prev" aria-label="Previous section">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button class="arrow" id="next" aria-label="Next section">→</button>
+</footer>
 
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var stage=document.getElementById('stage'),bar=document.getElementById('bar');
-  var count=document.getElementById('count'),prog=document.querySelector('#prog i');
-  var cur=0,hideT;
+  var track=document.getElementById('track'),menu=document.getElementById('menu'),dots=document.getElementById('dots');
+  var prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+  var cur=0,lock=false;
 
-  function fit(){
-    var s=Math.min(innerWidth/1920,(innerHeight-46)/1080);
-    stage.style.transform='scale('+s+')';
-    stage.style.marginBottom='46px';
-  }
-  function show(i,noHash){
+  slides.forEach(function(s,i){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.textContent=s.dataset.title;b.onclick=function(){go(i)};li.appendChild(b);menu.appendChild(li);
+    var d=document.createElement('button');d.setAttribute('aria-label','Go to '+s.dataset.title);d.onclick=function(){go(i)};dots.appendChild(d);
+  });
+
+  function go(i,noHash){
     cur=Math.max(0,Math.min(slides.length-1,i));
-    slides.forEach(function(s,k){s.classList.toggle('active',k===cur)});
+    track.style.transform='translateX(-'+(cur*100)+'vw)';
+    slides.forEach(function(s,k){
+      s.classList.toggle('active',k===cur);
+      if(k===cur){s.removeAttribute('inert');s.scrollTop=0}else s.setAttribute('inert','');
+    });
+    [].forEach.call(menu.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===cur)});
+    [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k===cur)});
+    prev.disabled=cur===0;next.disabled=cur===slides.length-1;
     count.textContent=(cur+1)+' / '+slides.length;
-    prog.style.width=((cur+1)/slides.length*100)+'%';
+    document.title=slides[cur].dataset.title+' · CareerCompass AI';
     if(!noHash){try{history.replaceState(null,'','#'+slides[cur].id)}catch(e){}}
   }
-  function fromHash(){
-    var id=location.hash.slice(1),k=slides.findIndex(function(s){return s.id===id});
-    show(k>=0?k:0,true);
-  }
-  function wake(){bar.classList.remove('hide');clearTimeout(hideT);hideT=setTimeout(function(){bar.classList.add('hide')},3000)}
+  function fromHash(){var k=slides.findIndex(function(s){return s.id===location.hash.slice(1)});go(k>=0?k:0,true)}
 
-  document.getElementById('prev').onclick=function(){show(cur-1)};
-  document.getElementById('next').onclick=function(){show(cur+1)};
-  document.getElementById('full').onclick=function(){
-    if(document.fullscreenElement)document.exitFullscreen();
-    else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
-  };
+  prev.onclick=function(){go(cur-1)};
+  next.onclick=function(){go(cur+1)};
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){go(+b.dataset.go)}});
+
   addEventListener('keydown',function(e){
     var k=e.key;
-    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1)}
-    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1)}
-    else if(k==='Home')show(0);
-    else if(k==='End')show(slides.length-1);
-    else if(k==='f'||k==='F')document.getElementById('full').click();
-    wake();
+    if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
   });
-  var x0=null;
-  addEventListener('touchstart',function(e){x0=e.touches[0].clientX;wake()},{passive:true});
+  addEventListener('wheel',function(e){
+    var s=slides[cur];
+    if(s.scrollHeight>s.clientHeight+2&&Math.abs(e.deltaY)>Math.abs(e.deltaX))return;
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if(lock||Math.abs(d)<25)return;
+    lock=true;go(cur+(d>0?1:-1));setTimeout(function(){lock=false},800);
+  },{passive:true});
+  var x0=null,y0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   addEventListener('touchend',function(e){
-    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
-    if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));
   });
-  addEventListener('mousemove',wake);
-  addEventListener('resize',fit);
   addEventListener('hashchange',fromHash);
-  fit();fromHash();wake();
+  fromHash();
 })();
 </script>
 </body>
