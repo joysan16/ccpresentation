@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CareerCompass AI: Problem and Goal</title>
-<meta name="description" content="Product definition for CareerCompass AI: the problem, who has it, the goal, and how we will know it is solved.">
+<meta name="description" content="Product definition for CareerCompass AI: the problem, who has it, the goal, the features, and how we will know it is solved.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -12,10 +12,14 @@
 :root{
   --bg:#f7f6fc; --surface:#ffffff; --ink:#17171f; --muted:#5a5a70; --line:#e0dff0;
   --accent:#4f46e5; --accent2:#06b6d4; --soft:#eceafd; --warn:#a15c00; --head:64px; --foot:76px;
+  --c-dir:#1d6fd1; --c-und:#12805a; --c-app:#b36a00; --c-fee:#7a3fd0; --c-con:#c2410c; --c-plat:#44505f;
+  --c-dir-bg:#e4effc; --c-und-bg:#e0f3ea; --c-app-bg:#fdf0d9; --c-fee-bg:#efe6fb; --c-con-bg:#fce8de; --c-plat-bg:#e9edf2;
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#0f0f17; --surface:#181824; --ink:#ececf4; --muted:#a2a2b8; --line:#2a2a3c;
-        --accent:#8f88ff; --accent2:#4dd8f0; --soft:#25234a; --warn:#f0b35a}
+        --accent:#8f88ff; --accent2:#4dd8f0; --soft:#25234a; --warn:#f0b35a;
+        --c-dir:#7db6ff; --c-und:#5ed3a2; --c-app:#f0b35a; --c-fee:#c3a0ff; --c-con:#ff9d6e; --c-plat:#b4c0cf;
+        --c-dir-bg:#16283f; --c-und-bg:#12302a; --c-app-bg:#3a2a12; --c-fee-bg:#2a1f42; --c-con-bg:#3b2316; --c-plat-bg:#222a35}
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -88,6 +92,41 @@ td:first-child{color:var(--ink);font-weight:600}
   td{display:block;border:0;padding:2px 0}
   td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}
 }
+
+/* feature tables, pills, merge cards */
+.ft td.f{color:var(--ink);font-weight:600}
+.ft td.n{color:var(--muted);font-weight:600}
+@media(min-width:721px){
+  .ft table{table-layout:fixed}
+  .ft th:nth-child(1){width:5%}
+  .ft th:nth-child(2){width:17%}
+  .ft th:nth-child(3){width:29%}
+  .ft th:nth-child(4){width:19%}
+  .ft th:nth-child(5){width:30%}
+  .ft.plat th:nth-child(4){width:21%}
+  .ft.plat th:nth-child(5){width:28%}
+}
+@media(max-width:720px){
+  .ft td.n{display:none}
+  .ft td.f{font-size:1.02rem;margin-bottom:2px}
+}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;padding:2px 10px;border-radius:999px;margin:0 4px 4px 0;white-space:nowrap}
+.pill.dir{color:var(--c-dir);background:var(--c-dir-bg)}
+.pill.und{color:var(--c-und);background:var(--c-und-bg)}
+.pill.app{color:var(--c-app);background:var(--c-app-bg)}
+.pill.fee{color:var(--c-fee);background:var(--c-fee-bg)}
+.pill.con{color:var(--c-con);background:var(--c-con-bg)}
+.pill.plat{color:var(--c-plat);background:var(--c-plat-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.legend .lbl{color:var(--muted);font-size:.9rem;margin-right:8px}
+.big{font:700 clamp(2rem,4vw,2.8rem)/1 'Space Grotesk',sans-serif;color:var(--accent);margin-bottom:6px}
+.mc .from{color:var(--muted);font-size:.93rem}
+.mc .ar{color:var(--accent);font-weight:700;margin:2px 0}
+.mc .to{font-weight:600;color:var(--ink)}
+.fn{display:inline-block;min-width:32px;text-align:center;padding:1px 9px;margin:2px 4px 2px 0;border:1px solid var(--line);
+  border-radius:8px;font-weight:600;font-size:.9rem;color:var(--ink);background:var(--bg)}
+.note{border-left:5px solid var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface));
+  padding:14px 18px;border-radius:12px;color:var(--ink);font-size:.98rem}
 
 /* footer controls */
 footer{position:fixed;left:0;right:0;bottom:0;height:var(--foot);z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;
@@ -188,6 +227,117 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
   </div>
 </section>
 
+<!-- ═════════════ FEATURES (7 slides, one menu item) ═════════════ -->
+
+<section class="slide" id="features" data-title="Features" data-group="Features">
+  <div class="wrap">
+    <span class="eyebrow">Features and functionalities</span>
+    <h2>What the product must do</h2>
+    <div class="grid">
+      <div class="card"><div class="big">23</div><p>features and functionalities</p></div>
+      <div class="card"><div class="big">17</div><p>build units after merging overlaps</p></div>
+      <div class="card"><div class="big">5 of 5</div><p>problems covered</p></div>
+    </div>
+    <div class="legend">
+      <span class="lbl">Each feature helps:</span>
+      <span class="pill dir">Direction</span><span class="pill und">Understanding</span><span class="pill app">Application</span><span class="pill fee">Feedback</span><span class="pill con">Consistency</span>
+    </div>
+    <button class="cta" data-go="7">See the features <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<section class="slide" id="features-a1" data-title="Student features 1" data-group="Features">
+  <div class="wrap">
+    <h2>What the student uses</h2>
+    <p class="sub">Features 1 to 7</p>
+    <div class="tbl ft"><table>
+      <thead><tr><th>#</th><th>Feature</th><th>What it does</th><th>Helps</th><th>Overlaps with</th></tr></thead>
+      <tbody>
+      <tr><td class="n">1</td><td class="f">Goal intake</td><td data-l="Does">Captures company, time left and current level</td><td data-l="Helps"><span class="pill dir">Direction</span></td><td data-l="Overlaps">Same data as profile editing. Typed goal and form are one feature</td></tr>
+      <tr><td class="n">2</td><td class="f">Company profiles</td><td data-l="Does">What each company tests, and how heavily</td><td data-l="Helps"><span class="pill dir">Direction</span></td><td data-l="Overlaps">Feeds plan, mocks and readiness. Not a separate screen</td></tr>
+      <tr><td class="n">3</td><td class="f">Plan and next step</td><td data-l="Does">Daily plan with the reason. Re-plans on missed days</td><td data-l="Helps"><span class="pill dir">Direction</span><span class="pill con">Consistency</span></td><td data-l="Overlaps">Uses readiness (9) to choose topics</td></tr>
+      <tr><td class="n">4</td><td class="f">Learn topics</td><td data-l="Does">Plain-language topics with analogies and interview questions</td><td data-l="Helps"><span class="pill und">Understanding</span></td><td data-l="Overlaps">Cheat sheets (10) are a short view of the same content</td></tr>
+      <tr><td class="n">5</td><td class="f">Ask AI</td><td data-l="Does">Answers from curated notes, with sources. Refuses what the notes lack</td><td data-l="Helps"><span class="pill und">Understanding</span></td><td data-l="Overlaps">"Explain with AI" inside Learn is the same capability. Merge</td></tr>
+      <tr><td class="n">6</td><td class="f">Practice questions</td><td data-l="Does">Question bank plus AI-generated questions, instant explanations</td><td data-l="Helps"><span class="pill app">Application</span><span class="pill fee">Feedback</span></td><td data-l="Overlaps">Scenarios (7) and mocks (8) are modes of this engine</td></tr>
+      <tr><td class="n">7</td><td class="f">Scenario questions</td><td data-l="Does">Workplace-style problems</td><td data-l="Helps"><span class="pill app">Application</span></td><td data-l="Overlaps">A question type inside Practice (6)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide" id="features-a2" data-title="Student features 2" data-group="Features">
+  <div class="wrap">
+    <h2>What the student uses</h2>
+    <p class="sub">Features 8 to 14</p>
+    <div class="tbl ft"><table>
+      <thead><tr><th>#</th><th>Feature</th><th>What it does</th><th>Helps</th><th>Overlaps with</th></tr></thead>
+      <tbody>
+      <tr><td class="n">8</td><td class="f">Mock tests</td><td data-l="Does">Timed, company-pattern test with section results</td><td data-l="Helps"><span class="pill fee">Feedback</span></td><td data-l="Overlaps">Reuses Practice (6) and Company profiles (2)</td></tr>
+      <tr><td class="n">9</td><td class="f">Readiness and weak areas</td><td data-l="Does">Topic scores from real answers, weighted by company</td><td data-l="Helps"><span class="pill fee">Feedback</span></td><td data-l="Overlaps">Plan (3) and dashboard (12) both read it</td></tr>
+      <tr><td class="n">10</td><td class="f">Cheat sheets</td><td data-l="Does">One-page visual revision per topic</td><td data-l="Helps"><span class="pill und">Understanding</span></td><td data-l="Overlaps">Generate from Learn (4). Never write twice</td></tr>
+      <tr><td class="n">11</td><td class="f">Streak, XP, reminders</td><td data-l="Does">Rewards daily study. Nudges students to return</td><td data-l="Helps"><span class="pill con">Consistency</span></td><td data-l="Overlaps">Overlaps the daily goal in the plan (3)</td></tr>
+      <tr><td class="n">12</td><td class="f">Dashboard</td><td data-l="Does">One screen: plan, readiness, streak</td><td data-l="Helps"><span class="pill fee">Feedback</span><span class="pill con">Consistency</span></td><td data-l="Overlaps">Only a view over 3, 9 and 11. No logic of its own</td></tr>
+      <tr><td class="n">13</td><td class="f">Question feedback</td><td data-l="Does">Flag wrong, too easy or too hard questions</td><td data-l="Helps"><span class="pill fee">Feedback</span></td><td data-l="Overlaps">Feeds Practice (6) and AI testing (23)</td></tr>
+      <tr><td class="n">14</td><td class="f">Content management</td><td data-l="Does">Admin updates notes, questions and company profiles. Refreshes the AI index</td><td data-l="Helps"><span class="pill plat">Keeps content correct</span></td><td data-l="Overlaps">Feeds 2, 4 and 5</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide" id="features-platform" data-title="Platform" data-group="Features">
+  <div class="wrap">
+    <h2>Platform functionalities</h2>
+    <p class="sub">Not visible to the student. These make the product safe, trustworthy and operable.</p>
+    <div class="tbl ft plat"><table>
+      <thead><tr><th>#</th><th>Functionality</th><th>What it does</th><th>Why needed</th><th>Overlaps with</th></tr></thead>
+      <tbody>
+      <tr><td class="n">15</td><td class="f">Authentication</td><td data-l="Does">Sign-in with a password or OTP</td><td data-l="Why">Progress belongs to a real person</td><td data-l="Overlaps">Base for 16 and 17</td></tr>
+      <tr><td class="n">16</td><td class="f">Authorization</td><td data-l="Does">Roles: student, admin, later faculty</td><td data-l="Why">Only admins may edit content</td><td data-l="Overlaps">Depends on 15</td></tr>
+      <tr><td class="n">17</td><td class="f">Tenancy (decide later)</td><td data-l="Does">Separate data per college or batch</td><td data-l="Why">Needed only if several colleges use it</td><td data-l="Overlaps">Builds on 15 and 16</td></tr>
+      <tr><td class="n">18</td><td class="f">Logging</td><td data-l="Does">Records requests and errors with a request ID</td><td data-l="Why">To find why something broke</td><td data-l="Overlaps">Same pipeline as 19 and 20</td></tr>
+      <tr><td class="n">19</td><td class="f">Audit trail</td><td data-l="Does">Who changed content, profiles or scores</td><td data-l="Why">Accountability</td><td data-l="Overlaps">Same pipeline as logging, different purpose</td></tr>
+      <tr><td class="n">20</td><td class="f">Observability</td><td data-l="Does">Dashboards for speed, errors, AI failures and cost</td><td data-l="Why">See problems before students do</td><td data-l="Overlaps">Built on logging (18)</td></tr>
+      <tr><td class="n">21</td><td class="f">API gateway</td><td data-l="Does">One entry: identity check, rate limits, routing</td><td data-l="Why">Protects the backend</td><td data-l="Overlaps">Rate limits overlap with 22</td></tr>
+      <tr><td class="n">22</td><td class="f">AI gateway</td><td data-l="Does">One path to the models: keys, routing, caching, cost caps, fallback</td><td data-l="Why">Keeps AI cheap, safe and swappable</td><td data-l="Overlaps">Partly overlaps 21</td></tr>
+      <tr><td class="n">23</td><td class="f">AI quality testing</td><td data-l="Does">Fixed test set measures answer accuracy after every change</td><td data-l="Why">Proves the AI is trustworthy</td><td data-l="Overlaps">Related to question feedback (13)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide" id="features-merge" data-title="What merges" data-group="Features">
+  <div class="wrap">
+    <h2>What merges</h2>
+    <p class="sub">23 features become 17 build units.</p>
+    <div class="grid two">
+      <div class="card mc"><div class="from">Practice (6) + Scenarios (7) + Mocks (8)</div><div class="ar">↓</div><div class="to">One question engine, three modes</div></div>
+      <div class="card mc"><div class="from">Learn (4) + Cheat sheets (10)</div><div class="ar">↓</div><div class="to">One content source, two views</div></div>
+      <div class="card mc"><div class="from">Dashboard (12)</div><div class="ar">↓</div><div class="to">A view over plan, readiness and streak</div></div>
+      <div class="card mc"><div class="from">Logging (18) + Audit (19) + Observability (20)</div><div class="ar">↓</div><div class="to">One data pipeline, three uses</div></div>
+      <div class="card mc"><div class="from">Goal intake: form + typed sentence</div><div class="ar">↓</div><div class="to">One feature, two inputs</div></div>
+      <div class="card mc"><div class="from">Ask AI + "Explain with AI"</div><div class="ar">↓</div><div class="to">One capability (5)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="features-coverage" data-title="Coverage" data-group="Features">
+  <div class="wrap">
+    <h2>Does every problem have a feature?</h2>
+    <p class="sub">Feature numbers that help each problem.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Problem</th><th>Features that help</th></tr></thead>
+      <tbody>
+      <tr><td><span class="pill dir">Direction</span></td><td data-l="Features"><span class="fn">1</span><span class="fn">2</span><span class="fn">3</span></td></tr>
+      <tr><td><span class="pill und">Understanding</span></td><td data-l="Features"><span class="fn">4</span><span class="fn">5</span><span class="fn">10</span></td></tr>
+      <tr><td><span class="pill app">Application</span></td><td data-l="Features"><span class="fn">6</span><span class="fn">7</span></td></tr>
+      <tr><td><span class="pill fee">Feedback</span></td><td data-l="Features"><span class="fn">6</span><span class="fn">8</span><span class="fn">9</span><span class="fn">12</span><span class="fn">13</span></td></tr>
+      <tr><td><span class="pill con">Consistency</span></td><td data-l="Features"><span class="fn">3</span><span class="fn">11</span><span class="fn">12</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>Watch:</b> Application rests on only two features (6 and 7), and both depend on question quality. Features 13 and 23 protect it.</div>
+  </div>
+</section>
+
 </main>
 </div>
 
@@ -205,9 +355,14 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
   var prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
   var cur=0,lock=false;
 
+  // slides that share a data-group appear as ONE menu item
+  function grp(s){return s.dataset.group||s.dataset.title}
+
   slides.forEach(function(s,i){
-    var li=document.createElement('li'),b=document.createElement('button');
-    b.textContent=s.dataset.title;b.onclick=function(){go(i)};li.appendChild(b);menu.appendChild(li);
+    if(i===0||grp(slides[i-1])!==grp(s)){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.textContent=grp(s);b.dataset.group=grp(s);b.onclick=function(){go(i)};li.appendChild(b);menu.appendChild(li);
+    }
     var d=document.createElement('button');d.setAttribute('aria-label','Go to '+s.dataset.title);d.onclick=function(){go(i)};dots.appendChild(d);
   });
 
@@ -218,7 +373,7 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
       s.classList.toggle('active',k===cur);
       if(k===cur){s.removeAttribute('inert');s.scrollTop=0}else s.setAttribute('inert','');
     });
-    [].forEach.call(menu.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===cur)});
+    [].forEach.call(menu.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.group===grp(slides[cur]))});
     [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k===cur)});
     prev.disabled=cur===0;next.disabled=cur===slides.length-1;
     count.textContent=(cur+1)+' / '+slides.length;
